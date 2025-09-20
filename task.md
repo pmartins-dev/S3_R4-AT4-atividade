@@ -1,6 +1,6 @@
 Tarefa
-2. Partindo da mesma base do usuarios.json:  
-implemente um filtro via query parameter chamado nome.
-filtre os usuários cujo nome contenha o texto pesquisado (ignorando maiúsculas/minúsculas).
-responda status 200 com o resultado filtrado.
-se ocorrer erro ao ler o arquivo, devolva status 500 no catch.
+3. Crie um arquivo eventos.json com eventos contendo campos id, nome, data.
+
+Crie a rota GET /eventos que aceite um query parameter data para filtrar eventos em determinada data:
+Exemplo: GET /eventos?data=2025-08-10.
+responda status 200 com os eventos daquela data, ou 500 se ocorrer erro no try/catch.

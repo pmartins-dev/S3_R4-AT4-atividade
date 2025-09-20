@@ -3,26 +3,31 @@ const app = express();
 const PORT = 8080;
 const fs = require('fs');
 
-app.get('/usuarios', (req, res) => {
+app.get('/eventos', (req, res) => {
 
     try {
         // Lendo o arquivo JSON
-        const data = fs.readFileSync('./usuarios.json', 'utf-8');
+        const data = fs.readFileSync('./eventos.json', 'utf-8');
 
         // Transformando o JSON em objeto JS
-        let usuarios = JSON.parse(data);
+        let eventos = JSON.parse(data);
 
-        const {nomeUsuario} = req.query;
+        
 
-        if (nomeUsuario) {
-            // filter vai manter somente os produtos que se atender a condição
-            usuarios = usuarios.filter(usuario =>
-                usuario.nome.toLowerCase() // converte para minusculo 
-                    .includes(nomeUsuario.toLowerCase()))
+        const {dataFiltro} = req.query;
+
+        if (dataFiltro) {
+
+            const eventosFiltrados = eventos.filter(evento => evento.data == dataFiltro);
+            return res.status(200).json(eventosFiltrados);
+
+        } else{
+
+            return res.status(200).json(eventos);
 
         }
 
-        return res.status(200).json(usuarios);
+        
 
     } catch (error) {
         console.error('Erro ao ler arquivo JSON', error);
