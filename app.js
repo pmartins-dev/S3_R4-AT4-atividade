@@ -14,8 +14,20 @@ app.get('/eventos', (req, res) => {
 
         
 
-        const {dataFiltro} = req.query;
+        const { dataInicial, dataFinal, dataFiltro } = req.query;
+        
+        // Validando se dataInicial é menor que dataFinal
+        if(dataInicial >= dataFinal) {
+            return res.status(400).json({ message: 'Data inicial deve ser menor que a data final' });
+        }
 
+        // Filtrando por intervalo de datas se ambas forem fornecidas
+        if (dataInicial && dataFinal) {
+            eventos = eventos.filter(evento => evento.data >= dataInicial && evento.data <= dataFinal);
+        }
+
+    
+        // Filtrando por data específica se fornecida
         if (dataFiltro) {
 
             const eventosFiltrados = eventos.filter(evento => evento.data == dataFiltro);
