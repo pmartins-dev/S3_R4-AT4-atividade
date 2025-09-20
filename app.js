@@ -12,6 +12,15 @@ app.get('/usuarios', (req, res) => {
         // Transformando o JSON em objeto JS
         let usuarios = JSON.parse(data);
 
+        const {nomeUsuario} = req.query;
+
+        if (nomeUsuario) {
+            // filter vai manter somente os produtos que se atender a condição
+            usuarios = usuarios.filter(usuario =>
+                usuario.nome.toLowerCase() // converte para minusculo 
+                    .includes(nomeUsuario.toLowerCase()))
+
+        }
 
         return res.status(200).json(usuarios);
 
