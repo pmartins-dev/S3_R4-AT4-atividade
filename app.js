@@ -21,13 +21,9 @@ app.get('/eventos', (req, res) => {
             const eventosFiltrados = eventos.filter(evento => evento.data == dataFiltro);
             return res.status(200).json(eventosFiltrados);
 
-        } else{
-
-            return res.status(200).json(eventos);
-
         }
 
-        
+        return res.status(200).json(eventos);
 
     } catch (error) {
         console.error('Erro ao ler arquivo JSON', error);
